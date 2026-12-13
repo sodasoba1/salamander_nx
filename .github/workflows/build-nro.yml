@@ -34,7 +34,7 @@ jobs:
 
       - name: Build libnx32 (AArch32 libnx)
         run: |
-          chmod -R a+rwX "$GITHUB_WORKSPACE"
+          sudo chmod -R a+rwX "$GITHUB_WORKSPACE"
           if [ ! -f libnx32/prefix/lib/libnx.a ]; then
             sh libnx32/build.sh
           fi
@@ -49,14 +49,14 @@ jobs:
         env:
           DCR_LIBNX32: ${{ github.workspace }}/libnx32/prefix
         run: |
-          chmod -R a+rwX "$GITHUB_WORKSPACE"
+          sudo chmod -R a+rwX "$GITHUB_WORKSPACE"
           chmod +x build.sh launcher/build.sh runtime/tools/*.sh runtime/launcher/build.sh
           ./build.sh
           test -f salamander_nx.nsp
 
       - name: Build launcher (.nro)
         run: |
-          chmod -R a+rwX "$GITHUB_WORKSPACE"
+          sudo chmod -R a+rwX "$GITHUB_WORKSPACE"
           ./launcher/build.sh
           test -f launcher/salamander_nx.nro
 
