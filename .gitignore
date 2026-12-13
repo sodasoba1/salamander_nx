@@ -1,0 +1,34 @@
+# build output
+/build
+/portlibs32
+/SD_CARD
+/SD_CARD.zip
+*.zip
+*.nsp
+*.nro
+*.elf
+*.build
+*.nacp
+*.map
+*.lst
+*.o
+*.d
+/launcher/build
+/launcher/romfs
+
+# third-party single headers: fetched by tools/get_deps.sh (CI does it too)
+/source/minimp3.h
+/source/stb_truetype.h
+
+# the game is the player's own, never part of this repository
+*.apk
+*.xapk
+*.obb
+
+# artwork sources
+*.psd
+
+# local scratch: a dump of the APK, its library and logs
+/junk/
+/Salamander.txt
+/source/_w_test

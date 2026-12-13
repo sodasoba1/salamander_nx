@@ -1,0 +1,545 @@
+# zh<TAB>en<TAB>source<TAB>tag. Port reads columns 1-2 only. Removed: Android payment-SDK dialogs (assets/mmiap/*) and font names.
+新地形	New Terrain	assets/0002xueguan.tmx	
+光圈？这个名字真挫。	Aura? What a lame name.	assets/DisplayMes.plist	
+升级僚机？	Upgrade the wingman?	assets/DisplayMes.plist	
+升级光圈？	Upgrade the aura?	assets/DisplayMes.plist	
+升级子弹？	Upgrade bullets?	assets/DisplayMes.plist	
+升级导弹？	Upgrade missiles?	assets/DisplayMes.plist	
+升级激光？	Upgrade lasers?	assets/DisplayMes.plist	
+子弹系统升级	Bullet System Upgrade	assets/DisplayMes.plist	
+子机系统升级	Wingman System Upgrade	assets/DisplayMes.plist	
+导弹系统升级	Missile System Upgrade	assets/DisplayMes.plist	
+开局冲刺？	Start with a dash?	assets/DisplayMes.plist	
+开战冲刺其实并不好用。	A starting dash isn't actually very useful.	assets/DisplayMes.plist	
+是咩啊。。。	Is that so...	assets/DisplayMes.plist	
+是啊是啊，技术渣就要穿多几层内裤才行。	Yeah, yeah. If you're bad at the game, you'd better wear a few extra pairs of underwear.	assets/DisplayMes.plist	
+武装解禁（大）	Weapons Unlocked (Full)	assets/DisplayMes.plist,assets/daojujieshao.csv	
+武装解禁（小）	Weapons Partially Unlocked	assets/DisplayMes.plist,assets/daojujieshao.csv	
+死了还要乱跑？	Still running around after dying?	assets/DisplayMes.plist	
+死亡冲刺？	Death Dash?	assets/DisplayMes.plist	
+激光这种东西还不如普通子弹来的猛。	Lasers aren't even as powerful as ordinary bullets.	assets/DisplayMes.plist	
+生命增强	Health Boost	assets/DisplayMes.plist	
+紫皇号	Purple Emperor	assets/DisplayMes.plist,assets/renwugenghuan.csv	
+红魔号	Red Devil	assets/DisplayMes.plist,assets/renwugenghuan.csv	
+能量护盾？	Energy Shield?	assets/DisplayMes.plist	
+角色必杀	Character Special Attack	assets/DisplayMes.plist,assets/daojujieshao.csv	
+跃迁？	Warp?	assets/DisplayMes.plist	
+银河号	Galaxy	assets/DisplayMes.plist,assets/renwugenghuan.csv	
+不可以进行当前操作哦！	This action cannot be performed!	assets/GUILayerCanNotDo_1.ExportJson	
+你还没有激活光圈或激光武器	You haven't activated the aura or laser weapon.	assets/GUILayerCanNotDo_1.ExportJson	
+任务非法非法发放风中文	Mission invalid: illegal release (source text unclear).	assets/GUILayerChangeCharacter_1.ExportJson	EDITOR-FILLER
+任务非法非法发放风发仍然非法方	Mission invalid: illegal release (source text unclear).	assets/GUILayerChangeCharacter_1.ExportJson	EDITOR-FILLER
+点击人物，选择人物！	Tap a character to select them!	assets/GUILayerChangeCharacter_1.ExportJson	
+超级装备	Super Equipment	assets/GUILayerClassicScene_1.json,lib/armeabi/libgame.so	
+火星号	Mars	assets/GUILayerDialogActivateResult_1.ExportJson	
+获得启动资金	Starting Funds Received	assets/GUILayerDialogActivateResult_1.ExportJson,lib/armeabi/libgame.so	
+获得新机体	New Ship Unlocked	assets/GUILayerDialogActivateResult_1.ExportJson	
+获得道具	Item Obtained	assets/GUILayerDialogActivateResult_1.ExportJson,assets/GUILayerMissionUpgradeResult_1.ExportJson	
+获得钻石	Diamonds Obtained	assets/GUILayerDialogActivateResult_1.ExportJson	
+解锁挑战模式	Challenge Mode Unlocked	assets/GUILayerDialogActivateResult_1.ExportJson	
+仅需	Only	assets/GUILayerDialogActivate_1.json	
+元	yuan	assets/GUILayerDialogActivate_1.json,assets/mmiap/02/horizontal/progressdialog.xml,assets/mmiap/02/vertical/progressdialog.xml	FRAGMENT
+元购买	yuan to purchase	assets/GUILayerDialogActivate_1.json,assets/GUILayerReborn_1.json,lib/armeabi/libgame.so	
+元！	yuan!	assets/GUILayerDialogActivate_1.json	
+其他方式	Other Methods	assets/GUILayerDialogActivate_1.json	
+合购优惠价格	Bundle Discount Price	assets/GUILayerDialogActivate_1.json	
+客服电话	Customer Service Phone	assets/GUILayerDialogActivate_1.json	
+开启高级功能	Enable Premium Features	assets/GUILayerDialogActivate_1.json	
+挑战模式激活	Challenge Mode Activated	assets/GUILayerDialogActivate_1.json	
+支付宝付费	Alipay Payment	assets/GUILayerDialogActivate_1.json	
+机体超值礼包，内含强力机体、强力道具	Great-value ship bundle, including a powerful ship and powerful items	assets/GUILayerDialogActivate_1.json	
+激活游戏开启挑战模式，获得强力人物机体	Activate the game to unlock Challenge Mode and obtain a powerful character and ship	assets/GUILayerDialogActivate_1.json	
+点击机体或人物可查看外观	Tap a ship or character to view its appearance	assets/GUILayerDialogActivate_1.json	
+现仅需	Now only	assets/GUILayerDialogActivate_1.json	
+现可额外购买强力机体，并赠送道具	You can now purchase an additional powerful ship and receive bonus items	assets/GUILayerDialogActivate_1.json	
+现开启高级功能，送紫皇号并开启挑战模式，原价	Enable premium features now to receive the Purple Emperor and unlock Challenge Mode. Original price:	assets/GUILayerDialogActivate_1.json	
+短信支付	SMS Payment	assets/GUILayerDialogActivate_1.json,lib/armeabi/libgame.so	
+确认支付	Confirm Payment	assets/GUILayerDialogActivate_1.json	
+确认花费	Confirm Cost	assets/GUILayerDialogActivate_1.json,lib/armeabi/libgame.so	
+神州行付费	China Mobile Shenzhouxing Payment	assets/GUILayerDialogActivate_1.json	
+超值优惠价	Special Discount Price	assets/GUILayerDialogActivate_1.json	
+金币	Coins	assets/GUILayerDialogActivate_1.json,assets/GUILayerUpgradeResult_1.ExportJson,assets/missionword.csv	
+银联付费	UnionPay Payment	assets/GUILayerDialogActivate_1.json	
+额外赠送	Extra Bonus	assets/GUILayerDialogActivate_1.json	
+使用短信支付，请确认话费是否足够	To pay by SMS, make sure your phone balance is sufficient	assets/GUILayerDialogPayResult_1.json	
+完成支付，确认短信未遭到软件拦截	Complete payment and check that the SMS hasn't been blocked by software	assets/GUILayerDialogPayResult_1.json	
+您订购太过频繁，请稍后重试！	You have placed orders too frequently. Please try again later!	assets/GUILayerDialogPayResult_1.json	
+现在就返回主界面领取奖励	Return to the main menu now to claim your reward	assets/GUILayerDialogPayResult_1.json	
+解锁完整的游戏功能	Unlock all game features	assets/GUILayerDialogPayResult_1.json	
+请检查网络后重试	Please check your network connection and try again	assets/GUILayerDialogPayResult_1.json	
+是否进入新手教程？	Would you like to start the tutorial?	assets/GUILayerEnterGuide_1.ExportJson	
+击杀怪物和拾取星星可以增加	Killing monsters and collecting stars increases	assets/GUILayerGuide_1.json	
+击破敌人！	Destroy the enemy!	assets/GUILayerGuide_1.json	
+升级导弹发送	Missile Upgrade Available	assets/GUILayerGuide_1.json	
+奖励分数	Bonus Score	assets/GUILayerGuide_1.json	
+开始道具	Starting Item	assets/GUILayerGuide_1.json	
+当前得分	Current Score	assets/GUILayerGuide_1.json	
+必杀	Special Attack	assets/GUILayerGuide_1.json,lib/armeabi/libgame.so	
+手指拖拽移动你的机体！	Drag your finger to move your ship!	assets/GUILayerGuide_1.json,lib/armeabi/libgame.so	
+拾取后吸引周围星星飞向飞机	Collect to attract nearby stars towards your ship	assets/GUILayerGuide_1.json	
+拾取后所有分数奖励增至双倍	Collect to double all score rewards	assets/GUILayerGuide_1.json	
+拾取后飞机冲刺飞行一段时间	Collect to make your ship dash for a short time	assets/GUILayerGuide_1.json	
+拾取后飞机持续无敌一段时间	Collect to make your ship invincible for a short time	assets/GUILayerGuide_1.json	
+拾取后飞机攻击间隔缩短一半	Collect to halve your ship's attack interval	assets/GUILayerGuide_1.json	
+拾取星星！	Collect stars!	assets/GUILayerGuide_1.json	
+拾取能量点开启机体导弹武器！	Collect an energy point to activate your ship's missiles!	assets/GUILayerGuide_1.json	
+拾取能量点！	Collect energy points!	assets/GUILayerGuide_1.json	
+拾取道具！	Collect items!	assets/GUILayerGuide_1.json	
+操纵十字键移动你的机体！	Use the directional pad to move your ship!	assets/GUILayerGuide_1.json	
+操纵摇杆移动你的机体！	Use the joystick to move your ship!	assets/GUILayerGuide_1.json	
+槽	Slot	assets/GUILayerGuide_1.json	FRAGMENT
+点击使用全武器解锁	Tap to unlock all weapons	assets/GUILayerGuide_1.json	
+点击释放必杀	Tap to unleash your special attack	assets/GUILayerGuide_1.json	
+飞行距离	Flight Distance	assets/GUILayerGuide_1.json	
+是否需要购买更多	Would you like to buy more	assets/GUILayerLake_1.ExportJson	
+？	?	assets/GUILayerLake_1.ExportJson	FRAGMENT
+本作和魂斗罗、赤色要塞、绿色兵团并称老四强	This game is considered one of the classic four alongside Contra, Jackal and Green Beret	assets/GUILayerLoading_1.ExportJson	
+点击人物或机体进行更换	Tap a character or ship to switch	assets/GUILayerMainMenu_1.ExportJson	
+获得	Obtained	assets/GUILayerMissionUpgradeResult_1.ExportJson	
+获得奖励	Reward Obtained	assets/GUILayerMissionUpgradeResult_1.ExportJson	
+分	points	assets/GUILayerMission_1.ExportJson,assets/achievementword.csv,assets/missionword.csv	FRAGMENT
+挑战模式中累计获得	Total collected in Challenge Mode	assets/GUILayerMission_1.ExportJson,assets/missionword.csv	
+优惠	Discount	assets/GUILayerReborn_1.json	
+胜利就在眼前！粉碎全部敌人！	Victory is within reach! Destroy all enemies!	assets/GUILayerReborn_1.json	
+购买	Purchase	assets/GUILayerReborn_1.json,assets/GUILayerSureToBuy_1.ExportJson,lib/armeabi/libgame.so	
+公司名称：	Company Name:	assets/GUILayerSetting_1.json	
+客服	Customer Service	assets/GUILayerSetting_1.json	
+客服电话：	Customer Service Phone:	assets/GUILayerSetting_1.json	
+客服邮箱：	Customer Service Email:	assets/GUILayerSetting_1.json	
+对此不承担任何法律责任。	No legal liability is accepted for this.	assets/GUILayerSetting_1.json	
+射击游戏	Shooter	assets/GUILayerSetting_1.json	
+广州火烈鸟网络科技有限公司	Guangzhou Flamingo Network Technology Co., Ltd.	assets/GUILayerSetting_1.json,assets/stuff.txt	
+广州火烈鸟网络科技有限公司是一家专注于移动应用及游戏市场的新兴公司，游戏产品和服务全面覆盖苹果和安卓等智能平台。	Guangzhou Flamingo Network Technology Co., Ltd. is an emerging company focused on the mobile app and gaming markets. Its games and services cover smart platforms including Apple and Android.	assets/GUILayerSetting_1.json	
+应用类型：	App Type:	assets/GUILayerSetting_1.json	
+怪物击杀：	Monsters Killed:	assets/GUILayerSetting_1.json	
+最远距离：	Farthest Distance:	assets/GUILayerSetting_1.json	
+最高分数：	High Score:	assets/GUILayerSetting_1.json	
+有了您的建议，我们会做的更好！	Your suggestions will help us improve!	assets/GUILayerSetting_1.json	
+本游戏版权归广州火烈鸟网络科技有限公司所有，游戏中的文字、图片等内容均为游戏版权所有者的个人态度或立场，	This game is copyrighted by Guangzhou Flamingo Network Technology Co., Ltd. The text, images and other content in the game represent the personal views or positions of the copyright holder,	assets/GUILayerSetting_1.json	
+游戏名称：	Game Name:	assets/GUILayerSetting_1.json,assets/mmiap/02/horizontal/progressdialog.xml,assets/mmiap/02/horizontal/purchasedialog.xml	
+游戏次数：	Games Played:	assets/GUILayerSetting_1.json	
+版本编号：	Version Number:	assets/GUILayerSetting_1.json	
+群：	Group:	assets/GUILayerSetting_1.json	
+通关记录：	Completion Record:	assets/GUILayerSetting_1.json	
+银河战队	Galaxy Squadron	assets/GUILayerSetting_1.json,assets/stuff.txt	
+分享即可获得金币	Share to earn coins	assets/GUILayerSettleAccounts_1.json	
+挑战模式中单次游戏飞行	Flight in a single Challenge Mode run	assets/GUILayerSettleAccounts_1.json,assets/missionword.csv	
+便可获得不同数量优惠！	to receive discounts of varying amounts!	assets/GUILayerShop_1.json	
+购买不同数量的金币	Purchase different amounts of coins	assets/GUILayerShop_1.json,lib/armeabi/libgame.so	
+购买越多优惠越多！	The more you buy, the greater the discount!	assets/GUILayerShop_1.json	
+道具介绍：道具介绍大号	Item Description: Item Description Large	assets/GUILayerShop_1.json	EDITOR-FILLER
+吗？	?	assets/GUILayerSureToBuy_1.ExportJson	
+确定花费	Confirm expenditure	assets/GUILayerSureToBuy_1.ExportJson,lib/armeabi/libgame.so	
+分数	Score	assets/GUILayerUpgradeResult_1.ExportJson,lib/armeabi/libgame.so	
+持续时间增加至	Duration increased to	assets/GUILayerUpgradeResult_1.ExportJson,lib/armeabi/libgame.so	
+升级效果描述一二三	Upgrade effect description 1, 2, 3	assets/GUILayerUpgrade_1.json	EDITOR-FILLER
+搭载银河战机最大攻击范围武器	Equipped with the Galaxy fighter's widest-range weapon	assets/GUILayerUpgrade_1.json	
+无死角横扫前方一切敌人	Sweeps away all enemies ahead with no blind spots	assets/GUILayerUpgrade_1.json,assets/jitishengji.csv	
+时	hours	assets/GUILayerUpgrade_1.json	FRAGMENT
+间	minutes	assets/GUILayerUpgrade_1.json	FRAGMENT
+欢迎您，指挥官！	Welcome, Commander!	assets/GUILayerWelcome_1.ExportJson,lib/armeabi/libgame.so	
+这次我们的任务为彻底摧毁邪恶外星军团。	Our mission this time is to completely destroy the evil alien army.	assets/GUILayerWelcome_1.ExportJson	
+个星星	stars	assets/MissionList.plist	
+冲刺	Dash	assets/MissionList.plist	
+击杀	Kills	assets/MissionList.plist	
+分及以上	points or more	assets/MissionList.plist	
+单局游戏获得	Earned in a single run	assets/MissionList.plist	
+只	 enemies	assets/MissionList.plist,assets/achievementword.csv	FRAGMENT
+只怪物	monsters	assets/MissionList.plist	
+完成	Complete	assets/MissionList.plist	
+怪物	Monster	assets/MissionList.plist	
+拾取	Collect	assets/MissionList.plist	
+机体升级	Ship Upgrade	assets/MissionList.plist	
+次	times	assets/MissionList.plist,assets/achievementword.csv,assets/missionword.csv	FRAGMENT
+次游戏	games	assets/MissionList.plist,assets/missionword.csv	
+次道具	items	assets/MissionList.plist	
+次高端道具	premium items	assets/MissionList.plist	
+游戏中使用	Used during the game	assets/MissionList.plist,assets/missionword.csv	
+游戏中拾取	Collected during the game	assets/MissionList.plist	
+游戏累计获得	Total earned in the game	assets/MissionList.plist	
+点体力	health points	assets/MissionList.plist	
+米	metres	assets/MissionList.plist,assets/achievementword.csv,assets/missionword.csv	FRAGMENT
+累计获得	Total earned	assets/MissionList.plist	
+累计飞行	Total distance flown	assets/MissionList.plist	
+赠送好友	Gift to a friend	assets/MissionList.plist	
+进入	Enter	assets/MissionList.plist,assets/missionword.csv	
+主机开启	Main unit activated	assets/WeaponData.plist	
+拥有	Own	assets/WeaponData.plist	
+一命通关困难难度	Complete Hard difficulty without losing a life	assets/achievementword.csv	
+一命通关地狱难度	Complete Hell difficulty without losing a life	assets/achievementword.csv	
+一命通关普通难度	Complete Normal difficulty without losing a life	assets/achievementword.csv	
+一命通关简单难度	Complete Easy difficulty without losing a life	assets/achievementword.csv	
+不二神射	Unerring Marksman	assets/achievementword.csv	
+个	 	assets/achievementword.csv,assets/missionword.csv	FRAGMENT
+个双足机器人	bipedal robots	assets/achievementword.csv	
+个复活岛石像	Easter Island statues	assets/achievementword.csv	
+个敌人	enemies	assets/achievementword.csv	
+个电磁三角	electromagnetic triangles	assets/achievementword.csv	
+中枢核心	Central Core	assets/achievementword.csv	
+中枢核心击杀达成	Central Core defeated	assets/achievementword.csv	
+人才济济	A Team of Talents	assets/achievementword.csv	
+任意人物升级到满级	Level up any character to the maximum	assets/achievementword.csv	
+任意机体升级到	Upgrade any ship to	assets/achievementword.csv	
+全副武装	Fully Armed	assets/achievementword.csv	
+冲上云霄	Into the Skies	assets/achievementword.csv	
+势不可挡	Unstoppable	assets/achievementword.csv	
+勇往直前	Fearless Advance	assets/achievementword.csv	
+单局游戏中复活	Revive during a single run	assets/achievementword.csv	
+单局游戏击杀	Kills in a single run	assets/achievementword.csv	
+只海绵怪	sponge monsters	assets/achievementword.csv	
+只火鸟	firebirds	assets/achievementword.csv,assets/missionword.csv	
+困难难度中枢核心击杀达成	Defeat the Central Core on Hard difficulty	assets/achievementword.csv	
+困难难度大脑怪击杀达成	Defeat the Brain Monster on Hard difficulty	assets/achievementword.csv	
+困难难度机械斯巴达击杀达成	Defeat Mechanical Sparta on Hard difficulty	assets/achievementword.csv	
+困难难度法老王击杀达成	Defeat the Pharaoh on Hard difficulty	assets/achievementword.csv	
+困难难度火龙王击杀达成	Defeat the Fire Dragon King on Hard difficulty	assets/achievementword.csv	
+困难难度骷髅王击杀达成	Defeat the Skeleton King on Hard difficulty	assets/achievementword.csv	
+地狱难度中枢核心击杀达成	Defeat the Central Core on Hell difficulty	assets/achievementword.csv	
+地狱难度大脑怪击杀达成	Defeat the Brain Monster on Hell difficulty	assets/achievementword.csv	
+地狱难度机械斯巴达击杀达成	Defeat Mechanical Sparta on Hell difficulty	assets/achievementword.csv	
+地狱难度法老王击杀达成	Defeat the Pharaoh on Hell difficulty	assets/achievementword.csv	
+地狱难度火龙王击杀达成	Defeat the Fire Dragon King on Hell difficulty	assets/achievementword.csv	
+地狱难度骷髅王击杀达成	Defeat the Skeleton King on Hell difficulty	assets/achievementword.csv	
+外科医生	Surgeon	assets/achievementword.csv	
+大眼噩梦	Big-Eye Nightmare	assets/achievementword.csv	
+大眼怪累计击杀数达到	Total Big-Eye kills reach	assets/achievementword.csv	
+大脑怪击杀达成	Brain Monster defeated	assets/achievementword.csv	
+夺宝奇兵	Treasure Hunter	assets/achievementword.csv	
+完成隐藏组合操作	Perform the hidden combo	assets/achievementword.csv	
+快跑	Run!	assets/achievementword.csv	
+怪物猎人	Monster Hunter	assets/achievementword.csv	
+我爱大头	I Love Big Heads	assets/achievementword.csv	
+所有机体人物全部满级	Max out every ship and character	assets/achievementword.csv	
+拥有全部机体	Own all ships	assets/achievementword.csv	
+挑战模式中拾取冲刺	Collect a Dash in Challenge Mode	assets/achievementword.csv	
+挑战模式中拾取双倍分数	Collect Double Score in Challenge Mode	assets/achievementword.csv	
+挑战模式中拾取火力增强	Collect Firepower Boost in Challenge Mode	assets/achievementword.csv	
+挑战模式中拾取磁铁	Collect a Magnet in Challenge Mode	assets/achievementword.csv	
+挑战模式中拾取隐身	Collect Invisibility in Challenge Mode	assets/achievementword.csv	
+挑战模式星星拾取数达到	Stars collected in Challenge Mode reach	assets/achievementword.csv	
+挑战模式累计获得	Total earned in Challenge Mode	assets/achievementword.csv	
+挑战模式累计飞行	Total distance flown in Challenge Mode	assets/achievementword.csv	
+整装待发	Ready for Battle	assets/achievementword.csv	
+时空旅者	Time Traveller	assets/achievementword.csv	
+星光闪闪	Starlight	assets/achievementword.csv	
+星辉闪耀	Radiant Stars	assets/achievementword.csv	
+星际旅行	Interstellar Journey	assets/achievementword.csv	
+普通难度中枢核心击杀达成	Defeat the Central Core on Normal difficulty	assets/achievementword.csv	
+普通难度大脑怪击杀达成	Defeat the Brain Monster on Normal difficulty	assets/achievementword.csv	
+普通难度机械斯巴达击杀达成	Defeat Mechanical Sparta on Normal difficulty	assets/achievementword.csv	
+普通难度法老王击杀达成	Defeat the Pharaoh on Normal difficulty	assets/achievementword.csv	
+普通难度火龙王击杀达成	Defeat the Fire Dragon King on Normal difficulty	assets/achievementword.csv	
+普通难度骷髅王击杀达成	Defeat the Skeleton King on Normal difficulty	assets/achievementword.csv	
+最终基地能源之眼破坏达成	Destroy the Energy Eye at the final base	assets/achievementword.csv	
+机械公敌	Enemy of Machines	assets/achievementword.csv	
+机械斯巴达击杀达成	Mechanical Sparta defeated	assets/achievementword.csv	
+机械风暴	Mechanical Storm	assets/achievementword.csv	
+死神来了	Death Is Coming	assets/achievementword.csv	
+法老王击杀达成	Pharaoh defeated	assets/achievementword.csv	
+浴火奋战	Fight Through the Flames	assets/achievementword.csv	
+海绵宝宝	SpongeBob	assets/achievementword.csv	
+游戏中	In-game	assets/achievementword.csv	
+游戏中怪物击杀总数达到	Total monsters killed in-game reach	assets/achievementword.csv	
+游戏中死亡次数达到	Deaths during the game reach	assets/achievementword.csv	
+游戏中累计获得	Total earned in-game	assets/achievementword.csv	
+火海历险	Adventure in the Sea of Fire	assets/achievementword.csv	
+火龙王击杀达成	Fire Dragon King defeated	assets/achievementword.csv	
+生化奇兵	BioShock	assets/achievementword.csv	
+生物试验	Biological Experiment	assets/achievementword.csv	
+电磁风暴	Electromagnetic Storm	assets/achievementword.csv	
+疯狂收集	Mad Collector	assets/achievementword.csv	
+百折不挠	Indomitable	assets/achievementword.csv	
+的累计击杀数达到	total kills reach	assets/achievementword.csv	
+石像狂魔	Statue Maniac	assets/achievementword.csv	
+神之领域	Divine Realm	assets/achievementword.csv	
+神秘赞礼	Mysterious Tribute	assets/achievementword.csv	
+神级操作	Godlike Skills	assets/achievementword.csv	
+穿梭自如	Master of Evasion	assets/achievementword.csv	
+第一关	Stage 1	assets/achievementword.csv	
+第一关中累计击杀	Total kills in Stage 1	assets/achievementword.csv	
+第三关	Stage 3	assets/achievementword.csv	
+第三关中累计击杀	Total kills in Stage 3	assets/achievementword.csv	
+第二关	Stage 2	assets/achievementword.csv	
+第二关中累计击杀	Total kills in Stage 2	assets/achievementword.csv	
+第五关	Stage 5	assets/achievementword.csv	
+第五关中累计击杀	Total kills in Stage 5	assets/achievementword.csv	
+第六关	Stage 6	assets/achievementword.csv	
+第六关中累计击杀	Total kills in Stage 6	assets/achievementword.csv	
+第六关中累计破坏	Total destruction in Stage 6	assets/achievementword.csv	
+第四关	Stage 4	assets/achievementword.csv	
+第四关中累计击杀	Total kills in Stage 4	assets/achievementword.csv	
+级	level	assets/achievementword.csv	FRAGMENT
+能源不朽	Eternal Energy	assets/achievementword.csv	
+能量点拾取数达到	Energy points collected reach	assets/achievementword.csv	
+致命一击	Fatal Blow	assets/achievementword.csv	
+获得全部人物	Unlock all characters	assets/achievementword.csv	
+财源滚滚	Rolling in Wealth	assets/achievementword.csv	
+超越极限	Beyond the Limit	assets/achievementword.csv	
+逃出生天	Escape to Safety	assets/achievementword.csv	
+通关困难难度	Complete Hard difficulty	assets/achievementword.csv	
+通关地狱难度	Complete Hell difficulty	assets/achievementword.csv	
+通关普通难度	Complete Normal difficulty	assets/achievementword.csv	
+通关简单难度	Complete Easy difficulty	assets/achievementword.csv	
+通过关卡选择进入游戏	Enter the game via Stage Select	assets/achievementword.csv	
+道具达人	Item Expert	assets/achievementword.csv	
+遗迹探险	Ruins Explorer	assets/achievementword.csv	
+钞票	Cash	assets/achievementword.csv	
+钢铁军团	Iron Legion	assets/achievementword.csv	
+集中火力	Concentrated Fire	assets/achievementword.csv	
+颗	 	assets/achievementword.csv	FRAGMENT
+骷髅王击杀达成	Skeleton King defeated	assets/achievementword.csv	
+龙之挽歌	Dragon's Lament	assets/achievementword.csv	
+开局冲刺	Starting Dash	assets/daojujieshao.csv	
+强力角色必杀对敌人造成巨量伤害	A powerful character's special attack deals massive damage to enemies	assets/daojujieshao.csv	
+挑战模式中，保护机体免受一次任意形式的攻击	In Challenge Mode, protect your ship from one attack of any kind	assets/daojujieshao.csv	
+挑战模式中，开局	At the start of Challenge Mode,	assets/daojujieshao.csv	
+挑战模式中，机体被击坠后进行最后冲刺	In Challenge Mode, make a final dash after your ship is shot down	assets/daojujieshao.csv	
+挑战模式中，机体高速冲刺投入战斗	In Challenge Mode, dash into battle at high speed	assets/daojujieshao.csv	
+机体护盾	Ship Shield	assets/daojujieshao.csv	
+死亡冲刺	Death Dash	assets/daojujieshao.csv	
+经典模式中，使用后解除机体全部武器限制	In Classic Mode, removes all weapon restrictions on your ship when used	assets/daojujieshao.csv	
+经典模式中，使用后解除机体部分武器限制	In Classic Mode, removes some weapon restrictions on your ship when used	assets/daojujieshao.csv	
+经典模式中，保护机体继续进行战斗道具，可使机体复活	In Classic Mode, protects your ship so it can continue fighting; revives the ship	assets/daojujieshao.csv	
+能量护盾	Energy Shield	assets/daojujieshao.csv	
+跃迁	Warp	assets/daojujieshao.csv	
+跃迁，结束后切换场景	Warp; switches the scene when complete	assets/daojujieshao.csv	
+具有操控电磁力场能力	Can control electromagnetic fields	assets/jitigenghuan.csv	
+具有操控空间能力	Can manipulate space	assets/jitigenghuan.csv	
+子机携带上限	Wingman Carrying Limit	assets/jitigenghuan.csv,assets/renwugenghuan.csv	
+属性	Attributes	assets/jitigenghuan.csv,assets/renwugenghuan.csv	
+磁场增加	Magnetic Field Increased	assets/jitigenghuan.csv	
+秒	seconds	assets/jitigenghuan.csv	FRAGMENT
+简介	Description	assets/jitigenghuan.csv	
+超时空战机原型机	Prototype Super Space-Time Fighter	assets/jitigenghuan.csv	
+金币奖励加倍	Double Coin Rewards	assets/jitigenghuan.csv	
+银河战机	Galaxy Fighter	assets/jitigenghuan.csv	
+银河战机新型机	New Galaxy Fighter Model	assets/jitigenghuan.csv	
+银河战机第三代机	Third-Generation Galaxy Fighter	assets/jitigenghuan.csv	
+首次被击中自动隐身	Automatically turns invisible when hit for the first time	assets/jitigenghuan.csv,assets/renwugenghuan.csv	
+个子机	wingmen	assets/jitishengji.csv	
+个子机，可升级获得	wingmen; more can be obtained through upgrades	assets/jitishengji.csv	
+个子机，最多可装备	wingmen; maximum that can be equipped	assets/jitishengji.csv	
+入场自带	Included at the start	assets/jitishengji.csv	
+可将前方敌人一击粉碎	Can destroy enemies ahead with a single hit	assets/jitishengji.csv	
+子弹伤害提高	Bullet damage increased	assets/jitishengji.csv	
+子弹数量增加，伤害提高	Bullet count and damage increased	assets/jitishengji.csv	
+子弹等级提高，伤害提高	Bullet level and damage increased	assets/jitishengji.csv	
+导弹威力增强	Missile power increased	assets/jitishengji.csv	
+导弹威力最大化	Missile power maximised	assets/jitishengji.csv	
+当前机体子弹已升至最高等级	This ship's bullets are already at maximum level	assets/jitishengji.csv	
+当前机体子弹系统已升至最高等级	This ship's bullet system is already at maximum level	assets/jitishengji.csv	
+当前机体子机系统已升至最高等级	This ship's wingman system is already at maximum level	assets/jitishengji.csv	
+当前机体导弹系统已升至最高等级	This ship's missile system is already at maximum level	assets/jitishengji.csv	
+扇形攻击	Fan-Shaped Attack	assets/jitishengji.csv	
+搭载导弹进入战斗	Enter battle equipped with missiles	assets/jitishengji.csv	
+搭载银河战机最大攻击范围武器超级	Equipped with the Galaxy Fighter's super weapon with the widest attack range	assets/jitishengji.csv	
+搭载银河战机最强激光武器	Equipped with the Galaxy Fighter's most powerful laser weapon	assets/jitishengji.csv	
+机体主武器升级，伤害提高	Ship's main weapon upgraded; damage increased	assets/jitishengji.csv	
+机体侧翼武器升级，伤害提高	Ship's side weapons upgraded; damage increased	assets/jitishengji.csv	
+机体导弹升级	Ship missile upgrade	assets/jitishengji.csv	
+机体搭载最新侧翼武器	Ship equipped with the latest side weapon	assets/jitishengji.csv	
+机体攻击范围增大	Ship attack range increased	assets/jitishengji.csv	
+机体武器升级	Ship weapon upgrade	assets/jitishengji.csv	
+个怪物	monsters	assets/missionword.csv	
+个能量点	energy points	assets/missionword.csv	
+使用关卡选择进入	Enter using Stage Select	assets/missionword.csv	
+只大眼怪	Big-Eye monsters	assets/missionword.csv	
+在商城或升级里任意消费	Spend any amount in the shop or on upgrades	assets/missionword.csv	
+挑战模式中使用	Use in Challenge Mode	assets/missionword.csv	
+挑战模式中击杀	Kills in Challenge Mode	assets/missionword.csv	
+挑战模式中拾取	Collect in Challenge Mode	assets/missionword.csv	
+挑战模式中累计飞行	Total distance flown in Challenge Mode	assets/missionword.csv	
+挑战模式中进入	Enter in Challenge Mode	assets/missionword.csv	
+次冲刺喷射道具	Dash Boost items	assets/missionword.csv	
+次分数加倍道具	Double Score items	assets/missionword.csv	
+次必杀技	special attacks	assets/missionword.csv	
+次战前道具	pre-battle items	assets/missionword.csv	
+次护盾	shields	assets/missionword.csv	
+次挑战模式	Challenge Mode runs	assets/missionword.csv	
+次火力全开道具	Full Firepower items	assets/missionword.csv	
+次经典游戏	Classic Mode runs	assets/missionword.csv	
+次超磁力场道具	Super Magnetic Field items	assets/missionword.csv	
+次隐身护盾道具	Cloaking Shield items	assets/missionword.csv	
+游戏内获得	Earned in the game	assets/missionword.csv	
+经典模式中击杀	Kills in Classic Mode	assets/missionword.csv	
+经典模式中复活	Revives in Classic Mode	assets/missionword.csv	
+经典模式中拾取	Collected in Classic Mode	assets/missionword.csv	
+经典游戏中装备	Equipped in Classic Mode	assets/missionword.csv	
+进行	Complete	assets/missionword.csv	
+阶段	stages	assets/missionword.csv	
+颗星星	stars	assets/missionword.csv	
+一些钻石	A Few Diamonds	assets/payment_diamond.csv	
+一桶钻石	A Bucket of Diamonds	assets/payment_diamond.csv	
+一箱钻石	A Crate of Diamonds	assets/payment_diamond.csv	
+一袋钻石	A Bag of Diamonds	assets/payment_diamond.csv	
+钻石	Diamonds	assets/payment_diamond.csv,lib/armeabi/libgame.so	
+对敌超幅聚能弹	High-Energy Wide-Area Projectile	assets/renwugenghuan.csv	
+对舰级蓄力激光炮	Ship-Class Charged Laser Cannon	assets/renwugenghuan.csv	
+巡航能力	Cruising Ability	assets/renwugenghuan.csv	
+必杀技	Special Attack	assets/renwugenghuan.csv	
+怪物分数加成	Monster Score Bonus	assets/renwugenghuan.csv	
+电磁能量风暴力场	Electromagnetic Energy Storm Field	assets/renwugenghuan.csv	
+自动进行开局冲刺，自动凝聚抵挡伤害护盾，金币奖励翻倍	Automatically dash at the start, generate a shield to absorb damage, and double coin rewards	assets/renwugenghuan.csv	
+冲刺喷射：拾取后飞机冲刺飞行一段时间	Dash Boost: collecting it makes your ship dash for a short time	assets/renwushengji.csv	
+分数加倍：拾取后所有分数奖励增至双倍	Double Score: collecting it doubles all score rewards	assets/renwushengji.csv	
+火力全开：拾取后飞机攻击间隔缩短一半	Full Firepower: collecting it halves your ship's attack interval	assets/renwushengji.csv	
+超磁力场：拾取后吸引周围星星飞向飞机	Super Magnetic Field: collecting it attracts nearby stars to your ship	assets/renwushengji.csv	
+隐身护盾：拾取后飞机持续无敌一段时间	Cloaking Shield: collecting it makes your ship invincible for a short time	assets/renwushengji.csv	
+丛培晨	Cong Peichen	assets/stuff.txt	
+制作人员	Credits	assets/stuff.txt	
+制作商	Developer	assets/stuff.txt	
+叶其协	Ye Qixie	assets/stuff.txt	
+叶其醒	Ye Qixing	assets/stuff.txt	
+叶思聪	Ye Sicong	assets/stuff.txt	
+吴佳燕	Wu Jiayan	assets/stuff.txt	
+周江	Zhou Jiang	assets/stuff.txt	
+唐妮娜	Tang Nina	assets/stuff.txt	
+所有喜欢银河战队的粉丝们	All fans of Galaxy Squadron	assets/stuff.txt	
+特别感谢	Special Thanks	assets/stuff.txt	
+王冀隆	Wang Jilong	assets/stuff.txt	
+王思斯	Wang Sisi	assets/stuff.txt	
+程序	Programming	assets/stuff.txt	
+策划	Design	assets/stuff.txt	
+美术	Art	assets/stuff.txt	
+陈浩林	Chen Haolin	assets/stuff.txt	
+陈齐思	Chen Qisi	assets/stuff.txt	
+军团。	Army.	assets/tips.csv	
+升级机体、角色可以帮助你得到更高分数	Upgrading your ship and character can help you achieve a higher score	assets/tips.csv	
+原版通关后在左下角可以看到驾驶员形象	After completing the original mode, the pilot's portrait appears in the lower-left corner	assets/tips.csv	
+发出的子弹	projectiles fired	assets/tips.csv	
+合理搭配战前道具是获得更高分数的有效方式	Choosing the right pre-battle items is an effective way to achieve a higher score	assets/tips.csv	
+困难难度小怪会发射数量巨大的残弹	Enemies on Hard difficulty fire a huge number of lingering bullets	assets/tips.csv	
+在	in	assets/tips.csv	FRAGMENT
+子弹升级可提高子弹的伤害和数量	Upgrading bullets increases their damage and quantity	assets/tips.csv	
+子机升级可增加机体子机携带上限	Upgrading the wingman system increases the number of wingmen your ship can carry	assets/tips.csv	
+导弹升级可提高导弹伤害、飞行速度	Upgrading missiles increases their damage and speed	assets/tips.csv	
+小心躲避第二关小	Be careful to dodge the small enemies in Stage 2	assets/tips.csv	
+必杀会对所有的敌人造成巨大的伤害	Special attacks deal massive damage to all enemies	assets/tips.csv	
+战	Battle	assets/tips.csv	FRAGMENT
+挑战模式中击杀小怪会一定几率进入	In Challenge Mode, killing small enemies has a chance to enter	assets/tips.csv	
+挑战模式中拾取一组星星可以获得额外的奖励分数	Collecting a group of stars in Challenge Mode grants bonus points	assets/tips.csv	
+挑战模式中拾取使用道具，可以让你飞行得更远	Collect and use items in Challenge Mode to fly farther	assets/tips.csv	
+挑战模式中能量槽满后就会进入	In Challenge Mode, once the energy gauge is full, you enter	assets/tips.csv	
+模式	Mode	assets/tips.csv	
+模式中可以拾取可观的星星奖励	In this mode, you can collect substantial star rewards	assets/tips.csv	
+游戏	Game	assets/tips.csv	
+游戏中拾取能量块是通关游戏的重要一步	Collecting energy blocks during the game is an important step towards completing it	assets/tips.csv	
+粉色机体拥有最强范围打击武器	The pink ship has the most powerful wide-area weapon	assets/tips.csv	
+解锁新人物会让你更轻松通过关卡	Unlocking new characters makes stages easier to complete	assets/tips.csv	
+解锁超级装备可使你的战斗力得到巨大提升	Unlocking Super Equipment greatly increases your combat power	assets/tips.csv	
+触手怪橙色部分是它的弱点	The orange parts of the tentacle monster are its weak points	assets/tips.csv	
+触手机器人有时候会突然改变手臂旋转方向	The tentacle robot sometimes suddenly changes the direction in which its arms rotate	assets/tips.csv	
+试试在石像张嘴的时候攻击它们	Try attacking the statues when their mouths are open	assets/tips.csv	
+通过更高难度的关卡得到的奖励将会更高	Completing stages on higher difficulties gives greater rewards	assets/tips.csv	
+银河战机为首款横纵版结合的	The Galaxy Fighter is the first to combine horizontal and vertical scrolling	assets/tips.csv	
+银河战机是未完成的机体，还不完整。	The Galaxy Fighter is an unfinished ship and is not yet complete.	assets/tips.csv	
+银河战机此作面对的敌人为	The enemies faced by the Galaxy Fighter in this game are	assets/tips.csv	
+面对大脑怪时引导其触手移动并伺机攻击	When facing the Brain Monster, guide its tentacles' movement and attack when an opportunity arises	assets/tips.csv	
+不要在战场上叫我公主大人，快点结束战斗。	Don't call me Princess on the battlefield. Let's finish this fight.	lib/armeabi/libgame.so	
+个金币吗？	coins?	lib/armeabi/libgame.so	
+中国联通	China Unicom	lib/armeabi/libgame.so	
+中间层移动速度与表层	Middle-layer movement speed relative to the outer layer	lib/armeabi/libgame.so	DEV-TUNING?
+你还没有飞行到该位置	You haven't flown to this location yet	lib/armeabi/libgame.so	
+冲刺喷射	Dash Boost	lib/armeabi/libgame.so	
+减少	Decrease	lib/armeabi/libgame.so	
+分享	Share	lib/armeabi/libgame.so	
+分享给你的小伙伴吧	Share this with your friends	lib/armeabi/libgame.so	
+分数加倍	Double Score	lib/armeabi/libgame.so	
+前方大量障碍物，开启超级	Many obstacles ahead. Activate Super	lib/armeabi/libgame.so	
+升级方式	Upgrade Method	lib/armeabi/libgame.so	
+升级机体可以获得更高的分数和金币哦！	Upgrading your ship can earn you higher scores and more coins!	lib/armeabi/libgame.so	
+周目第	Loop number	lib/armeabi/libgame.so	
+商店有更强力的机体，快去购买吧！	More powerful ships are available in the shop. Go and buy one!	lib/armeabi/libgame.so	
+困难难度起始点解锁。	Hard difficulty starting point unlocked.	lib/armeabi/libgame.so	
+块钻石吗？	diamonds?	lib/armeabi/libgame.so	
+增加	Increase	lib/armeabi/libgame.so	
+子弹发射时间间隔：	Bullet firing interval:	lib/armeabi/libgame.so	DEV-TUNING?
+子飞机间隔	Wingman interval	lib/armeabi/libgame.so	DEV-TUNING?
+开启高级功能即可体验！	Enable premium features to try it!	lib/armeabi/libgame.so	
+开始我们的战斗吧！	Let's begin our battle!	lib/armeabi/libgame.so	
+弹出支付框	Open payment dialog	lib/armeabi/libgame.so	DEV-TUNING?
+彻底摧毁邪恶外星军团。	Completely destroy the evil alien army.	lib/armeabi/libgame.so	
+恭喜您完成新手教学，	Congratulations on completing the tutorial,	lib/armeabi/libgame.so	
+恭喜获得登陆大礼包！赶快领取丰富的礼包奖品吧！	Congratulations! You have received the login gift pack. Claim your generous rewards now!	lib/armeabi/libgame.so	
+感谢您的购买！	Thank you for your purchase!	lib/armeabi/libgame.so	
+手动	Manual	lib/armeabi/libgame.so	
+护盾	Shield	lib/armeabi/libgame.so	
+拾取能量点搭载子机！！！	Collect energy points to equip wingmen!!!	lib/armeabi/libgame.so	
+挑战模式	Challenge Mode	lib/armeabi/libgame.so	
+控制模式为十字键	Control mode: Directional Pad	lib/armeabi/libgame.so	
+控制模式为摇杆	Control mode: Joystick	lib/armeabi/libgame.so	
+控制模式为随手拖拽	Control mode: Touch and Drag	lib/armeabi/libgame.so	
+控制模式为非随手	Control mode: Non-touch	lib/armeabi/libgame.so	
+控制模式为非随手拖拽	Control mode: Non-touch and Drag	lib/armeabi/libgame.so	
+支付	Pay	lib/armeabi/libgame.so	
+支付宝	Alipay	lib/armeabi/libgame.so	
+收到新邮件，请注意查收！	You have received new mail. Please check it!	lib/armeabi/libgame.so	
+收到，公主大人。	Understood, Princess.	lib/armeabi/libgame.so	
+方向比例	Direction Ratio	lib/armeabi/libgame.so	DEV-TUNING?
+是否购买更多金币？	Would you like to buy more coins?	lib/armeabi/libgame.so	
+是否购买更多钻石？	Would you like to buy more diamonds?	lib/armeabi/libgame.so	
+普通难度所有选关点解锁，	All stage-select points on Normal difficulty unlocked,	lib/armeabi/libgame.so	
+普通难度起始点解锁。	Normal difficulty starting point unlocked.	lib/armeabi/libgame.so	
+暂无优惠活动，敬请期待！	There are no special offers at present. Please check back later!	lib/armeabi/libgame.so	
+最小距离为	Minimum distance is	lib/armeabi/libgame.so	DEV-TUNING?
+最表层移动速度：	Outermost layer speed:	lib/armeabi/libgame.so	DEV-TUNING?
+最里层移动速度与表层	Innermost layer speed relative to the outer layer	lib/armeabi/libgame.so	DEV-TUNING?
+有新的好友消息哦，快去处理吧！	You have a new friend message. Go and check it!	lib/armeabi/libgame.so	
+有未领取的奖励，快去领取吧！	You have unclaimed rewards. Go and collect them!	lib/armeabi/libgame.so	
+机体导弹武器已成功开启！！！	Ship missile weapons successfully activated!!!	lib/armeabi/libgame.so	
+机体成功搭载子机！！！	Wingmen successfully equipped on your ship!!!	lib/armeabi/libgame.so	
+机体所有装备、人物所有能力升至最高等级	All ship equipment and character abilities upgraded to maximum level	lib/armeabi/libgame.so	
+机体相关能力	Ship Attributes	lib/armeabi/libgame.so	
+机体装饰获得！	Ship decoration obtained!	lib/armeabi/libgame.so	
+检测大批敌人接近，开启超级	Large enemy force approaching. Activate Super	lib/armeabi/libgame.so	
+每串子弹间隔	Interval between bullet volleys	lib/armeabi/libgame.so	DEV-TUNING?
+激活	Activate	lib/armeabi/libgame.so	
+火力全开	Full Firepower	lib/armeabi/libgame.so	
+炫彩公司（中国联通）	Xuancai Company (China Unicom)	lib/armeabi/libgame.so	
+点击返回主界面继续游戏	Tap to return to the main menu and continue the game	lib/armeabi/libgame.so	
+的所有存档点吗？	all save points?	lib/armeabi/libgame.so	
+神舟付	Shenzhou Payment	lib/armeabi/libgame.so	
+简单、普通难度所有选关点解锁，	All stage-select points on Easy and Normal difficulties unlocked,	lib/armeabi/libgame.so	
+简单难度所有选关点解锁，	All stage-select points on Easy difficulty unlocked,	lib/armeabi/libgame.so	
+系数	Coefficient	lib/armeabi/libgame.so	DEV-TUNING?
+紫皇号收到，紫皇号前往增援公主大人。	Purple Emperor responding. The Purple Emperor is heading to reinforce the Princess.	lib/armeabi/libgame.so	
+继续拾取能量点强化机体！！！	Keep collecting energy points to strengthen your ship!!!	lib/armeabi/libgame.so	
+自动	Automatic	lib/armeabi/libgame.so	
+获得金币	Coins Obtained	lib/armeabi/libgame.so	
+获得钻石金币	Diamonds and Coins Obtained	lib/armeabi/libgame.so	
+解锁困难难度？	Unlock Hard difficulty?	lib/armeabi/libgame.so	
+解锁普通、困难难度？	Unlock Normal and Hard difficulties?	lib/armeabi/libgame.so	
+解锁普通难度？	Unlock Normal difficulty?	lib/armeabi/libgame.so	
+解锁至困难难度	Unlock up to Hard difficulty	lib/armeabi/libgame.so	
+解锁至地狱难度	Unlock up to Hell difficulty	lib/armeabi/libgame.so	
+解锁至普通难度	Unlock up to Normal difficulty	lib/armeabi/libgame.so	
+解锁至简单难度	Unlock up to Easy difficulty	lib/armeabi/libgame.so	
+请点击输入	Tap to enter	lib/armeabi/libgame.so	
+购买完整版后即可使用！	Available after purchasing the full version!	lib/armeabi/libgame.so	
+购买开局超级装备强化机体！	Purchase Super Equipment to power up your ship at the start!	lib/armeabi/libgame.so	
+购买必杀	Purchase Special Attack	lib/armeabi/libgame.so	
+购买必杀摧毁敌人	Purchase a Special Attack to destroy enemies	lib/armeabi/libgame.so	
+购买护盾	Purchase Shield	lib/armeabi/libgame.so	
+购买红魔号	Purchase the Red Devil	lib/armeabi/libgame.so	
+购买超级礼包	Purchase Super Bundle	lib/armeabi/libgame.so	
+超磁力场	Super Magnetic Field	lib/armeabi/libgame.so	
+超级礼包，内含金币、强力道具	Super Bundle containing coins and powerful items	lib/armeabi/libgame.so	
+运营商	Carrier	lib/armeabi/libgame.so	
+这次我们的任务为	Our mission this time is to	lib/armeabi/libgame.so	
+连发弹数	Number of shots per burst	lib/armeabi/libgame.so	DEV-TUNING?
+通关普通难度后开启！	Unlocked after completing Normal difficulty!	lib/armeabi/libgame.so	
+通关简单、普通难度后开启！	Unlocked after completing Easy and Normal difficulties!	lib/armeabi/libgame.so	
+通关简单难度后开启！	Unlocked after completing Easy difficulty!	lib/armeabi/libgame.so	
+速度提升	Speed Boost	lib/armeabi/libgame.so	
+道具可以帮助获得更高的分数哦！	Items can help you achieve a higher score!	lib/armeabi/libgame.so	
+银河号呼叫总部，任务完成，准备返回基地。	Galaxy calling headquarters. Mission complete; preparing to return to base.	lib/armeabi/libgame.so	
+银河号呼叫紫皇号！前方发现大量敌人！请求增援！！！	Galaxy calling Purple Emperor! Large enemy force spotted ahead! Requesting reinforcements!!!	lib/armeabi/libgame.so	
+银联	UnionPay	lib/armeabi/libgame.so	
+隐身护盾	Cloaking Shield	lib/armeabi/libgame.so	
+领取礼包	Claim Gift Pack	lib/armeabi/libgame.so	
+飞机速度：	Aircraft Speed:	lib/armeabi/libgame.so	DEV-TUNING?
+马上就要过关了，是否继续游戏？	You're about to clear the stage. Continue playing?	lib/armeabi/libgame.so	
+！！！	!!!	lib/armeabi/libgame.so	
+！！！！！！！！！！！	!!!!!!!!!!!	lib/armeabi/libgame.so	
+（优惠	(Discount	lib/armeabi/libgame.so	
+（剩余	(Remaining	lib/armeabi/libgame.so	

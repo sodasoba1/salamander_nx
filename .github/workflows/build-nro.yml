@@ -1,0 +1,74 @@
+name: Build NRO
+
+on:
+  push:
+    branches: [master, main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Checkout libnx32
+        uses: actions/checkout@v4
+        with:
+          repository: aks796/libnx32
+          path: libnx32
+
+      - name: Cache libnx32 build
+        id: libnx32-cache
+        uses: actions/cache@v4
+        with:
+          path: libnx32/prefix
+          key: libnx32-${{ hashFiles('libnx32/.git/HEAD', 'libnx32/build_libnx32.sh') }}-${{ github.run_id }}
+          restore-keys: libnx32-
+
+      - name: Build libnx32 (AArch32 libnx)
+        run: |
+          if [ ! -f libnx32/prefix/lib/libnx.a ]; then
+            sh libnx32/build.sh
+          fi
+          ls -l libnx32/prefix/lib
+
+      - name: Fetch third-party headers and Mesa
+        run: |
+          sh tools/get_deps.sh
+          sh tools/get_portlibs.sh
+
+      - name: Build wrapper (.nsp)
+        env:
+          DCR_LIBNX32: ${{ github.workspace }}/libnx32/prefix
+        run: |
+          chmod +x build.sh launcher/build.sh runtime/tools/*.sh runtime/launcher/build.sh
+          ./build.sh
+          test -f salamander_nx.nsp
+
+      - name: Build launcher (.nro)
+        run: |
+          ./launcher/build.sh
+          test -f launcher/salamander_nx.nro
+
+      - name: Package SD card zip
+        run: sh tools/package.sh salamander_nx.zip
+
+      - name: Upload zip
+        uses: actions/upload-artifact@v4
+        with:
+          name: salamander_nx
+          path: salamander_nx.zip
+          if-no-files-found: error
+
+      - name: Release (tags only)
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: salamander_nx.zip
