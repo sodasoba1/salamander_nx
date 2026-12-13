@@ -1,5 +1,5 @@
 id;need;value;payment;add;itemName
-1;5;30000;1;0;30000Gold Coins
-2;8;50000;1;0;50000Gold Coins
-3;15;110000;1;22;110000Gold Coins
-4;20;200000;1;66;200000Gold Coins
+1;0;30000;1;0;30000Gold Coins
+2;0;50000;1;0;50000Gold Coins
+3;0;110000;1;22;110000Gold Coins
+4;0;200000;1;66;200000Gold Coins

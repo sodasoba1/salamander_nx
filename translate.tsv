@@ -39,7 +39,7 @@
 解锁挑战模式	Challenge Mode Unlocked	assets/GUILayerDialogActivateResult_1.ExportJson	
 仅需	Only	assets/GUILayerDialogActivate_1.json	
 元	yuan	assets/GUILayerDialogActivate_1.json,assets/mmiap/02/horizontal/progressdialog.xml,assets/mmiap/02/vertical/progressdialog.xml	FRAGMENT
-元购买	yuan to purchase	assets/GUILayerDialogActivate_1.json,assets/GUILayerReborn_1.json,lib/armeabi/libgame.so	
+元购买	purchase	assets/GUILayerDialogActivate_1.json,assets/GUILayerReborn_1.json,lib/armeabi/libgame.so	
 元！	yuan!	assets/GUILayerDialogActivate_1.json	
 其他方式	Other Methods	assets/GUILayerDialogActivate_1.json	
 合购优惠价格	Bundle Discount Price	assets/GUILayerDialogActivate_1.json	
@@ -103,16 +103,16 @@
 胜利就在眼前！粉碎全部敌人！	Victory is within reach! Destroy all enemies!	assets/GUILayerReborn_1.json	
 购买	Purchase	assets/GUILayerReborn_1.json,assets/GUILayerSureToBuy_1.ExportJson,lib/armeabi/libgame.so	
 公司名称：	Company Name:	assets/GUILayerSetting_1.json	
-客服	Customer Service	assets/GUILayerSetting_1.json	
-客服电话：	Customer Service Phone:	assets/GUILayerSetting_1.json	
-客服邮箱：	Customer Service Email:	assets/GUILayerSetting_1.json	
+客服	Service	assets/GUILayerSetting_1.json	
+客服电话：	Service Phone:	assets/GUILayerSetting_1.json	
+客服邮箱：	Service Email:	assets/GUILayerSetting_1.json	
 对此不承担任何法律责任。	No legal liability is accepted for this.	assets/GUILayerSetting_1.json	
 射击游戏	Shooter	assets/GUILayerSetting_1.json	
 广州火烈鸟网络科技有限公司	Guangzhou Flamingo Network Technology Co., Ltd.	assets/GUILayerSetting_1.json,assets/stuff.txt	
 广州火烈鸟网络科技有限公司是一家专注于移动应用及游戏市场的新兴公司，游戏产品和服务全面覆盖苹果和安卓等智能平台。	Guangzhou Flamingo Network Technology Co., Ltd. is an emerging company focused on the mobile app and gaming markets. Its games and services cover smart platforms including Apple and Android.	assets/GUILayerSetting_1.json	
 应用类型：	App Type:	assets/GUILayerSetting_1.json	
-怪物击杀：	Monsters Killed:	assets/GUILayerSetting_1.json	
-最远距离：	Farthest Distance:	assets/GUILayerSetting_1.json	
+怪物击杀：	Enemies Killed:	assets/GUILayerSetting_1.json	
+最远距离：	Distance:	assets/GUILayerSetting_1.json	
 最高分数：	High Score:	assets/GUILayerSetting_1.json	
 有了您的建议，我们会做的更好！	Your suggestions will help us improve!	assets/GUILayerSetting_1.json	
 本游戏版权归广州火烈鸟网络科技有限公司所有，游戏中的文字、图片等内容均为游戏版权所有者的个人态度或立场，	This game is copyrighted by Guangzhou Flamingo Network Technology Co., Ltd. The text, images and other content in the game represent the personal views or positions of the copyright holder,	assets/GUILayerSetting_1.json	
@@ -135,8 +135,8 @@
 升级效果描述一二三	Upgrade effect description 1, 2, 3	assets/GUILayerUpgrade_1.json	EDITOR-FILLER
 搭载银河战机最大攻击范围武器	Equipped with the Galaxy fighter's widest-range weapon	assets/GUILayerUpgrade_1.json	
 无死角横扫前方一切敌人	Sweeps away all enemies ahead with no blind spots	assets/GUILayerUpgrade_1.json,assets/jitishengji.csv	
-时	hours	assets/GUILayerUpgrade_1.json	FRAGMENT
-间	minutes	assets/GUILayerUpgrade_1.json	FRAGMENT
+时	time	assets/GUILayerUpgrade_1.json	FRAGMENT
+间	.	assets/GUILayerUpgrade_1.json	FRAGMENT
 欢迎您，指挥官！	Welcome, Commander!	assets/GUILayerWelcome_1.ExportJson,lib/armeabi/libgame.so	
 这次我们的任务为彻底摧毁邪恶外星军团。	Our mission this time is to completely destroy the evil alien army.	assets/GUILayerWelcome_1.ExportJson	
 个星星	stars	assets/MissionList.plist	
@@ -165,8 +165,8 @@
 进入	Enter	assets/MissionList.plist,assets/missionword.csv	
 主机开启	Main unit activated	assets/WeaponData.plist	
 拥有	Own	assets/WeaponData.plist	
-一命通关困难难度	Complete Hard difficulty without losing a life	assets/achievementword.csv	
-一命通关地狱难度	Complete Hell difficulty without losing a life	assets/achievementword.csv	
+一命通关困难难度	Fin Hard difficulty without losing a life	assets/achievementword.csv	
+一命通关地狱难度	Fin Hell difficulty without losing a life	assets/achievementword.csv	
 一命通关普通难度	Complete Normal difficulty without losing a life	assets/achievementword.csv	
 一命通关简单难度	Complete Easy difficulty without losing a life	assets/achievementword.csv	
 不二神射	Unerring Marksman	assets/achievementword.csv	
@@ -326,10 +326,10 @@
 子弹等级提高，伤害提高	Bullet level and damage increased	assets/jitishengji.csv	
 导弹威力增强	Missile power increased	assets/jitishengji.csv	
 导弹威力最大化	Missile power maximised	assets/jitishengji.csv	
-当前机体子弹已升至最高等级	This ship's bullets are already at maximum level	assets/jitishengji.csv	
-当前机体子弹系统已升至最高等级	This ship's bullet system is already at maximum level	assets/jitishengji.csv	
-当前机体子机系统已升至最高等级	This ship's wingman system is already at maximum level	assets/jitishengji.csv	
-当前机体导弹系统已升至最高等级	This ship's missile system is already at maximum level	assets/jitishengji.csv	
+当前机体子弹已升至最高等级	bullets are already at maximum level	assets/jitishengji.csv	
+当前机体子弹系统已升至最高等级	bullet system is already at maximum level	assets/jitishengji.csv	
+当前机体子机系统已升至最高等级	system is already at maximum level	assets/jitishengji.csv	
+当前机体导弹系统已升至最高等级	missile system is already at maximum level	assets/jitishengji.csv	
 扇形攻击	Fan-Shaped Attack	assets/jitishengji.csv	
 搭载导弹进入战斗	Enter battle equipped with missiles	assets/jitishengji.csv	
 搭载银河战机最大攻击范围武器超级	Equipped with the Galaxy Fighter's super weapon with the widest attack range	assets/jitishengji.csv	
@@ -377,7 +377,7 @@
 对舰级蓄力激光炮	Ship-Class Charged Laser Cannon	assets/renwugenghuan.csv	
 巡航能力	Cruising Ability	assets/renwugenghuan.csv	
 必杀技	Special Attack	assets/renwugenghuan.csv	
-怪物分数加成	Monster Score Bonus	assets/renwugenghuan.csv	
+怪物分数加成	Enemy Score Bonus	assets/renwugenghuan.csv	
 电磁能量风暴力场	Electromagnetic Energy Storm Field	assets/renwugenghuan.csv	
 自动进行开局冲刺，自动凝聚抵挡伤害护盾，金币奖励翻倍	Automatically dash at the start, generate a shield to absorb damage, and double coin rewards	assets/renwugenghuan.csv	
 冲刺喷射：拾取后飞机冲刺飞行一段时间	Dash Boost: collecting it makes your ship dash for a short time	assets/renwushengji.csv	
@@ -527,7 +527,7 @@
 运营商	Carrier	lib/armeabi/libgame.so	
 这次我们的任务为	Our mission this time is to	lib/armeabi/libgame.so	
 连发弹数	Number of shots per burst	lib/armeabi/libgame.so	DEV-TUNING?
-通关普通难度后开启！	Unlocked after completing Normal difficulty!	lib/armeabi/libgame.so	
+通关普通难度后开启！	Unlocked after Beating Normal difficulty!	lib/armeabi/libgame.so	
 通关简单、普通难度后开启！	Unlocked after completing Easy and Normal difficulties!	lib/armeabi/libgame.so	
 通关简单难度后开启！	Unlocked after completing Easy difficulty!	lib/armeabi/libgame.so	
 速度提升	Speed Boost	lib/armeabi/libgame.so	

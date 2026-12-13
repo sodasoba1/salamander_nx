@@ -177,6 +177,35 @@ static void mix(int16_t *out, int frames, void *ud) {
     out[i] = (int16_t)clamp16(acc[i]);
 }
 
+/* Every short MP3 in the APK decoded once, on a low-priority thread at start-up,
+ * so the first playEffect of each sound does not decode it on the game thread
+ * (a hitch). Music is streamed, not cached: the long files are left alone. */
+#define SFX_PRELOAD_MAX_BYTES (40 * 1024)
+static Sfx *sfx_load(const char *name);
+static Thread g_pre_thr;
+static int g_pre_n, g_pre_on;
+static int pre_one(const char *name, size_t size, void *u) {
+  (void)u;
+  if (size <= SFX_PRELOAD_MAX_BYTES && strncmp(name, "sound-mission", 13) && sfx_load(name))
+    g_pre_n++;
+  return g_nsfx < SFX_MAX - 16; /* room left for anything the game asks for */
+}
+static void pre_main(void *u) {
+  (void)u;
+  const u64 t0 = armGetSystemTick();
+  sl_asset_each(".mp3", pre_one, NULL);
+  debugPrintf("[audio] preloaded %d effects in %llu ms\n", g_pre_n,
+              (unsigned long long)(armTicksToNs(armGetSystemTick() - t0) / 1000000ull));
+}
+static void preload_start(void) {
+  if (R_SUCCEEDED(threadCreate(&g_pre_thr, pre_main, NULL, NULL, 0x10000, 0x3b, -2))) {
+    if (R_SUCCEEDED(threadStart(&g_pre_thr)))
+      g_pre_on = 1;
+    else
+      threadClose(&g_pre_thr);
+  }
+}
+
 static int audio_up(void) {
   if (g_up)
     return 1;
@@ -191,6 +220,7 @@ static int audio_up(void) {
   if (rt_audout_rate())
     g_out_rate = rt_audout_rate();
   g_up = 1;
+  preload_start();
   return 1;
 }
 
@@ -243,13 +273,23 @@ static int16_t *decode_all(const uint8_t *file, size_t len, uint32_t *frames, ui
 }
 
 static Sfx *sfx_find(const char *name) {
-  for (unsigned i = 0; i < g_nsfx; i++)
+  Sfx *s = NULL;
+  mutexLock(&g_lock); /* the preload thread adds effects too */
+  for (unsigned i = 0; i < g_nsfx && !s; i++)
     if (g_sfx[i].pcm && !strcmp(g_sfx[i].name, name))
-      return &g_sfx[i];
-  return NULL;
+      s = &g_sfx[i];
+  mutexUnlock(&g_lock);
+  return s;
 }
 
 static Sfx *sfx_load(const char *name) {
+  if (!name)
+    return NULL;
+  /* one key per file, however the game spells it */
+  while (name[0] == '/' || (name[0] == '.' && name[1] == '/'))
+    name += name[0] == '/' ? 1 : 2;
+  if (!strncmp(name, "assets/", 7))
+    name += 7;
   Sfx *s = sfx_find(name);
   if (s)
     return s;
@@ -453,6 +493,11 @@ void sl_audio_suspend(int on) {
     rt_audout_pause(on);
 }
 void sl_audio_shutdown(void) {
+  if (g_pre_on) {
+    threadWaitForExit(&g_pre_thr);
+    threadClose(&g_pre_thr);
+    g_pre_on = 0;
+  }
   if (!g_up)
     return;
   rt_audout_pump_stop();

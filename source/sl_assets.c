@@ -9,6 +9,7 @@
 #include <stdlib.h>
 #include <sys/stat.h>
 #include <string.h>
+#include <strings.h>
 #include <switch.h>
 
 #ifndef MINIZ_NO_ZLIB_COMPATIBLE_NAMES
@@ -107,6 +108,56 @@ static void log_name_once(const char *entry, const char *how) {
 #endif
 }
 
+/* An override CSV, the first time: the APK's copy beside it, for sl_text.c to
+ * know which Chinese text each English field stands in for. */
+static void override_pair(const char *entry, const uint8_t *ov, size_t n) {
+  const size_t L = strlen(entry);
+  if (L < 4 || strcasecmp(entry + L - 4, ".csv"))
+    return;
+  static uint32_t seen[256];
+  static unsigned cnt;
+  uint32_t h = 2166136261u;
+  for (const unsigned char *q = (const unsigned char *)entry; *q; q++)
+    h = (h ^ *q) * 16777619u;
+  for (unsigned i = 0; i < cnt; i++)
+    if (seen[i] == h)
+      return;
+  if (cnt >= 256)
+    return;
+  seen[cnt++] = h;
+  size_t an = 0;
+  void *apk = NULL;
+  mutexLock(&g_zip_lock);
+  if (zip_open())
+    apk = mz_zip_reader_extract_file_to_heap(&g_zip, entry, &an, 0);
+  mutexUnlock(&g_zip_lock);
+  if (apk) {
+    sl_text_pair_override(entry, ov, n, apk, an);
+    mz_free(apk);
+  }
+}
+
+void sl_asset_each(const char *suffix, int (*cb)(const char *name, size_t size, void *u), void *u) {
+  const size_t sl = strlen(suffix);
+  mutexLock(&g_zip_lock);
+  const int ok = zip_open();
+  const mz_uint num = ok ? mz_zip_reader_get_num_files(&g_zip) : 0;
+  mutexUnlock(&g_zip_lock);
+  for (mz_uint i = 0; i < num; i++) {
+    mz_zip_archive_file_stat st;
+    mutexLock(&g_zip_lock);
+    const int got = mz_zip_reader_file_stat(&g_zip, i, &st);
+    mutexUnlock(&g_zip_lock);
+    if (!got || st.m_is_directory)
+      continue;
+    const size_t L = strlen(st.m_filename);
+    if (strncmp(st.m_filename, "assets/", 7) || L < sl || strcasecmp(st.m_filename + L - sl, suffix))
+      continue;
+    if (!cb(st.m_filename + 7, (size_t)st.m_uncomp_size, u))
+      break;
+  }
+}
+
 uint8_t *sl_asset_load(const char *name, size_t *len) {
   char entry[512];
   if (entry_of(name, entry, sizeof entry))
@@ -115,6 +166,7 @@ uint8_t *sl_asset_load(const char *name, size_t *len) {
   size_t n = 0;
   if ((p = override_load(entry, &n))) {
     log_name_once(entry, "override");
+    override_pair(entry, p, n);
     if (len)
       *len = n;
     return p;

@@ -12,6 +12,43 @@ Runs on real Switch hardware and is playable start to finish: a full game has be
 
 The game starts muted. Open its settings menu and switch Music and Sound Effects on.
 
+## Screenshots
+
+<table>
+<tr>
+<td><img src="images/2026121313212600.jpg" alt="Main menu in English"></td>
+<td><img src="images/2026121311222100.jpg" alt="Boss fight in a stage"></td>
+</tr>
+<tr>
+<td align="center">Main menu with the English patch</td>
+<td align="center">A boss fight</td>
+</tr>
+<tr>
+<td><img src="images/2026121311183900.jpg" alt="Stage select"></td>
+<td><img src="images/2026121313225400.jpg" alt="Character upgrade screen"></td>
+</tr>
+<tr>
+<td align="center">Stage select</td>
+<td align="center">Character upgrades</td>
+</tr>
+<tr>
+<td><img src="images/2026121316190800.jpg" alt="Controls overlay"></td>
+<td><img src="images/2026121122330500.jpg" alt="Untranslated main menu with TranslateNX"></td>
+</tr>
+<tr>
+<td align="center">The controls overlay (L + R), with the upgrade button moved to B in <code>config.ini</code></td>
+<td align="center">Before the English patch: the Chinese main menu, read with TranslateNX</td>
+</tr>
+<tr>
+<td><img src="images/2026121122311700.jpg" alt="Settings read with TranslateNX"></td>
+<td></td>
+</tr>
+<tr>
+<td align="center">The settings menu through TranslateNX's live translation</td>
+<td></td>
+</tr>
+</table>
+
 ## The game
 
 Salamander is an Android game built on Cocos2d-x 2.x. The APK (`armeabi`, ARMv5TE) is Bangcle-packed: its Java is encrypted and the real game lives in `lib/armeabi/libgame.so`, which is plain C++ on the Cocos2d-x engine. The game's assets (PNG, MP3, CSV, JSON) are plain files the engine reads directly from the APK.
@@ -27,7 +64,7 @@ The Switch has no Android, so the port plays the part of the Java side and runs 
 3. **No Java.** Because the real Java is encrypted and never runs, `source/sl_java.c` answers the JNI calls the engine makes, and `source/sl_game.c` replaces `Cocos2dxActivity` and its GL renderer: it creates the EGL surface, calls `nativeInit` and `nativeRender` once per frame, and feeds input.
 4. **Graphics.** OpenGL ES 2 through EGL on Mesa's nouveau driver (mesa32).
 5. **Assets.** `source/sl_assets.c` serves the engine's asset requests straight out of your APK's zip directory.
-6. **Sound.** `source/sl_audio.c` answers the music/effect calls, decodes the APK's MP3s with minimp3 and mixes them onto the Switch audio output.
+6. **Sound.** `source/sl_audio.c` answers the music/effect calls, decodes the APK's MP3s with minimp3 and mixes them onto the Switch audio output. Sound effects are decoded once on a background thread at start-up, so the first time each one plays does not stall a frame; music is streamed.
 7. **Text.** `source/sl_text.c` renders labels with the console's system fonts and stb_truetype, and hands the bitmap back to the engine.
 8. **Purchases.** There is no store on the Switch. Every purchase request is answered as paid.
 9. **Saves.** Settings are stored in `userdefault.txt` in the game folder, written shortly after a change and on exit.
@@ -84,13 +121,18 @@ Both live in the game folder, `sd:/switch/salamander_nx/`, next to the APK. Both
 - Every occurrence of the Chinese text inside a label is replaced, longest match first, so labels built from several pieces are covered.
 - `\n`, `\t` and `\\` are escapes for newline, tab and backslash. Lines starting with `#` and rows with an empty English column are skipped.
 - It is read once, at the first label drawn: restart the game after editing it.
-- English text that is wider than the Chinese it replaces is drawn smaller to fit (down to half size). Each shrunk string is logged in `debug.log`.
+- English text is drawn smaller when it needs more room than the Chinese it replaces: it is kept within the height the Chinese text took (so it does not run into the label below) and words are not split mid-word, down to half size. Each shrunk string is logged in `debug.log` (`[text] drawn at`).
 
 ### override/
 
 `sd:/switch/salamander_nx/override/` holds loose files that win over the APK's own entry of the same path, so a translated asset only has to be dropped in. The folder layout mirrors the APK: `override/assets/button_009.png` replaces `assets/button_009.png` inside the APK. This is used for text that is baked into images or stored in CSV tables, which `translate.tsv` cannot reach. Files are read as they are requested; the APK is never modified.
 
 The copies in this repository's `override/` folder are edited versions of files from the APK, supplied for the English patch.
+
+Text in an override CSV is fitted the same way as `translate.tsv` text. When an override CSV is first read, the port also reads the APK's copy and pairs the two field by field, so each English field is sized against the Chinese text it stands in for (`debug.log`: `[text] override <file>: N English fields paired`). This needs the override to keep the APK's rows and columns: a file with a different number of fields is not paired, and its labels are drawn at the game's size.
+
+- A typed `\n` in an override CSV is drawn as a line break.
+- Some labels are built from pieces (for example the quest text, `missionword.csv`: front text, a count, back text). Start a back piece with a space (` energy points`) or the count runs into it.
 
 ## Download
 
@@ -118,8 +160,8 @@ The game is unmodified on disk; everything below happens at run time, in the por
 - **32-bit runtime.** The game's native code is ARMv5TE, so it runs in a 32-bit process on the Switch (android32 and libnx32) instead of being recompiled.
 - **No Java.** The game's Java is encrypted and not run. `source/sl_java.c` answers its JNI calls and `source/sl_game.c` stands in for the activity and GL renderer (EGL surface, per-frame render, input).
 - **Assets from the APK.** `source/sl_assets.c` reads the engine's asset requests straight from your APK, with `override/` taking priority.
-- **Sound.** `source/sl_audio.c` decodes the APK's MP3s with minimp3 and mixes them on the Switch audio output. The game's own boot code turns sound off because the Android side never sets its sound flag; `source/sl_loader.c` patches that branch (byte-checked first) and `sl_game.c` re-allows music and effects outside a stage.
-- **Text.** `source/sl_text.c` draws labels with the console's system fonts and stb_truetype, applies `translate.tsv`, and shrinks text that no longer fits.
+- **Sound.** `source/sl_audio.c` decodes the APK's MP3s with minimp3 and mixes them on the Switch audio output; sound effects are pre-decoded at start-up on a low-priority thread. The game's own boot code turns sound off because the Android side never sets its sound flag; `source/sl_loader.c` patches that branch (byte-checked first) and `sl_game.c` re-allows music and effects outside a stage.
+- **Text.** `source/sl_text.c` draws labels with the console's system fonts and stb_truetype, applies `translate.tsv`, and shrinks English text (from `translate.tsv` or `override/`) to the room the Chinese text had.
 - **Controller.** The game is a touch game. Outside stages a controller-driven pointer acts as the finger. In a stage the port switches the game to its own on-screen D-pad control mode (patched in `sl_loader.c`), hides that D-pad, and feeds the stick / D-pad into it. Fire, special, upgrade, the continue offers and the Super Equipment boxes are mapped to buttons (see Controls).
 - **Purchases.** There is no store, so every purchase request is answered as paid.
 - **Launcher.** `launcher/` builds an AArch64 NRO that installs the 32-bit port onto a sphaira forwarder icon (`PORT_NAME salamander_nx`, title "Salamander").
@@ -135,7 +177,8 @@ More detail, including what was found by disassembly, is in `NOTES.md`.
 - The SDK libraries bundled in the APK (`libcasdkjni`, `libcmcc_*`, `libidentifyapp`) are not loaded; `libgame.so` does not link them.
 - The controller flies the ship through the game's virtual D-pad mode (`controller_dpad` in `config.ini`). Found by disassembly, not yet tested on a Switch. If the left stick moves the pointer in a stage, or the ship in a menu, press Plus.
 - The Fire / special / upgrade buttons, the controls overlay (L + R) and the close combo were found by disassembly and are not yet tested on a Switch.
-- Text that does not fit its label is drawn smaller (down to half size; see `debug.log`, `[text] drawn at`). With `translate.tsv`, English text is kept near the width the Chinese text had.
+- Text that does not fit its label is drawn smaller (down to half size; see `debug.log`, `[text] drawn at`). Very long English strings can end up small; shorter wording reads better.
+- Some screen changes still pause briefly (up to a couple of seconds the first time) while the game loads its Cocos Studio animation files; this happens in the game's own code.
 
 ## Credits
 

@@ -189,4 +189,8 @@ uint8_t *sl_asset_load(const char *name, size_t *len);
 void sl_asset_free(void *p);
 int sl_asset_exists(const char *name);
 void sl_assets_report(void); /* asset timing counters -> debug.log, then reset */
+/* each name ending in suffix in the APK's assets/, with its size; cb returns 0 to stop */
+void sl_asset_each(const char *suffix, int (*cb)(const char *name, size_t size, void *u), void *u);
+/* an override CSV and the APK's copy of it: English fields matched to Chinese (sl_text.c) */
+void sl_text_pair_override(const char *entry, const uint8_t *ov, size_t ovn, const uint8_t *apk, size_t apkn);
 #endif

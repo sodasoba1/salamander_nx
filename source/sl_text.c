@@ -339,6 +339,139 @@ static const char *sl_translate(const char *t) {
   return changed ? out : t;
 }
 
+/* An override CSV against the APK's own copy: field by field, each English field
+ * that replaced a Chinese one is remembered, so a label drawn from an override
+ * is fitted like a translate.tsv one (against the size the Chinese text took).
+ * Labels built from pieces are covered too (longest piece first). */
+static TrEnt *g_ov;
+static int g_nov, g_capov;
+
+static int has_cjk(const char *s, size_t n) {
+  for (size_t i = 0; i < n; i++)
+    if (((unsigned char)s[i] >= 0xe3 && (unsigned char)s[i] <= 0xef) ||
+        ((unsigned char)s[i] == 0xe2 && i + 1 < n && (unsigned char)s[i + 1] >= 0xba))
+      return 1; /* U+2E80 and up: CJK */
+  return 0;
+}
+
+/* the fields of a ';' CSV: start/length pairs; a UTF-8 BOM and '\r' left out */
+static int csv_fields(const char *p, size_t n, const char **fs, size_t *fl, int max) {
+  int k = 0;
+  if (n >= 3 && !memcmp(p, "\xef\xbb\xbf", 3))
+    p += 3, n -= 3;
+  size_t st = 0;
+  for (size_t i = 0; i <= n; i++) {
+    if (i < n && p[i] != ';' && p[i] != '\n')
+      continue;
+    size_t e = i;
+    if (e > st && p[e - 1] == '\r')
+      e--;
+    if (k >= max)
+      return -1;
+    fs[k] = p + st, fl[k] = e - st, k++;
+    st = i + 1;
+  }
+  return k;
+}
+
+static int ov_cmp(const void *a, const void *b) {
+  const TrEnt *x = a, *y = b;
+  return x->el < y->el ? 1 : x->el > y->el ? -1 : 0;
+}
+
+void sl_text_pair_override(const char *entry, const uint8_t *ov, size_t ovn, const uint8_t *apk, size_t apkn) {
+  enum { MAXF = 16384 };
+  const char **fa = malloc(MAXF * sizeof *fa), **fb = malloc(MAXF * sizeof *fb);
+  size_t *la = malloc(MAXF * sizeof *la), *lb = malloc(MAXF * sizeof *lb);
+  int na = -1, nb = -1, added = 0;
+  if (fa && fb && la && lb) {
+    na = csv_fields((const char *)ov, ovn, fa, la, MAXF);
+    nb = csv_fields((const char *)apk, apkn, fb, lb, MAXF);
+  }
+  if (na < 0 || na != nb) {
+    debugPrintf("[text] override %s: %d fields, the APK's %d: not paired (labels from it are not fitted)\n", entry,
+                na, nb);
+  } else {
+    for (int i = 0; i < na; i++) {
+      if (la[i] < 2 || !lb[i] || !has_cjk(fb[i], lb[i]) || has_cjk(fa[i], la[i]))
+        continue;
+      int dup = 0;
+      for (int j = 0; j < g_nov && !dup; j++)
+        dup = g_ov[j].el == la[i] && !memcmp(g_ov[j].en, fa[i], la[i]);
+      if (dup)
+        continue;
+      if (g_nov == g_capov) {
+        int nc = g_capov ? g_capov * 2 : 256;
+        TrEnt *nt = realloc(g_ov, (size_t)nc * sizeof *nt);
+        if (!nt)
+          break;
+        g_ov = nt, g_capov = nc;
+      }
+      TrEnt *t = &g_ov[g_nov];
+      t->en = strndup(fa[i], la[i]), t->el = la[i];
+      t->zh = strndup(fb[i], lb[i]), t->zl = lb[i];
+      if (!t->en || !t->zh) {
+        free(t->en), free(t->zh);
+        break;
+      }
+      g_nov++, added++;
+    }
+    if (g_nov)
+      qsort(g_ov, (size_t)g_nov, sizeof *g_ov, ov_cmp);
+    debugPrintf("[text] override %s: %d English fields paired with the APK's Chinese\n", entry, added);
+  }
+  free(fa), free(fb), free(la), free(lb);
+}
+
+/* t with every override English piece put back as the APK's Chinese; t itself if
+ * none is in it. */
+static const char *sl_untranslate(const char *t) {
+  if (!g_nov || !t)
+    return t;
+  static char out[4096];
+  size_t o = 0;
+  int changed = 0;
+  for (const char *p = t; *p;) {
+    int hit = 0;
+    for (int i = 0; i < g_nov; i++)
+      if (*p == g_ov[i].en[0] && !strncmp(p, g_ov[i].en, g_ov[i].el)) {
+        if (o + g_ov[i].zl + 1 >= sizeof out)
+          return t;
+        memcpy(out + o, g_ov[i].zh, g_ov[i].zl);
+        o += g_ov[i].zl, p += g_ov[i].el;
+        hit = changed = 1;
+        break;
+      }
+    if (!hit) {
+      if (o + 2 >= sizeof out)
+        return t;
+      out[o++] = *p++;
+    }
+  }
+  out[o] = 0;
+  return changed ? out : t;
+}
+
+/* a literal backslash-n (as typed into an override file) as a line break */
+static const char *unescape_nl(const char *t) {
+  if (!t || !strstr(t, "\\n"))
+    return t;
+  static char out[4096];
+  size_t o = 0;
+  for (const char *p = t; *p && o + 1 < sizeof out; p++) {
+    if (p[0] == '\\' && p[1] == 'n') {
+      while (o && out[o - 1] == ' ')
+        o--; /* "+4 \nCruise": no trailing space on the line */
+      out[o++] = '\n', p++;
+      while (p[1] == ' ')
+        p++;
+    } else
+      out[o++] = *p;
+  }
+  out[o] = 0;
+  return out;
+}
+
 /* The text as glyphs at px, broken into lines: at '\n', and at wrap_w pixels
  * when wrap_w > 0 (after a space for words of letters, anywhere for CJK).
  * gl and ln hold strlen(text) + 1 entries. */
@@ -346,12 +479,15 @@ typedef struct {
   int ng, nl;
   float max_w;
   int ascent, line_h;
+  int split; /* a word of letters was broken inside (no space to break at) */
 } Layout;
 
 static void lay_out(const char *text, float px, int wrap_w, Glyph *gl, Line *ln, Layout *L) {
   int ng = 0, nl = 0;
   Line cur = {0, 0, 0};
   int last_brk = -1; /* glyph index after the line's last space */
+  int split = 0;
+  uint32_t prev = 0;
   const unsigned char *p = (const unsigned char *)text;
   for (;;) {
     const uint32_t cp = utf8_next(&p);
@@ -376,11 +512,14 @@ static void lay_out(const char *text, float px, int wrap_w, Glyph *gl, Line *ln,
         for (int i = cur.start; i < ng; i++)
           cur.width += gl[i].adv;
       } else {
+        if (cp < 0x2e80 && prev && prev < 0x2e80 && prev != ' ')
+          split = 1;
         ln[nl++] = cur;
         cur.start = ng, cur.len = 0, cur.width = 0;
       }
       last_brk = -1;
     }
+    prev = cp;
     gl[ng++] = g;
     cur.len++, cur.width += g.adv;
     if (g.brk)
@@ -391,7 +530,7 @@ static void lay_out(const char *text, float px, int wrap_w, Glyph *gl, Line *ln,
   stbtt_GetFontVMetrics(&g_font[0], &asc, &desc, &gap);
   const float sc0 = stbtt_ScaleForMappingEmToPixels(&g_font[0], px);
   const int ascent = (int)ceilf((float)asc * sc0), descent = (int)ceilf((float)-desc * sc0);
-  L->ng = ng, L->nl = nl;
+  L->ng = ng, L->nl = nl, L->split = split;
   L->ascent = ascent;
   L->line_h = ascent + descent > 0 ? ascent + descent : (int)px;
   L->max_w = 0;
@@ -403,11 +542,12 @@ static void lay_out(const char *text, float px, int wrap_w, Glyph *gl, Line *ln,
 /* Text that does not fit is drawn smaller (Android would cut it off):
  *  - a label with a box (width and height) whose lines run past it: down to half
  *    size, as large as fits;
- *  - a label translate.tsv changed: kept near the size the game's own text had.
- *    With a width: at most one line more than the game's text took (down to
- *    0.6). Without one: first on one line no wider than the game's text (+15%,
- *    down to 0.62), else wrapped at that width into at most one line more than
- *    the game's (down to half size).
+ *  - a label translate.tsv or an override file changed: kept within the room the
+ *    game's own text took. With a width: no taller than the game's text (down to
+ *    half size). Without one: first on one line no wider than the game's text
+ *    (+15%, down to 0.62), else wrapped at that width, no taller than the
+ *    game's (down to half size).
+ *  - in all of these, a word is not broken mid-word while a smaller size helps.
  * px comes back as the size to draw at; the layout is in gl / ln / L. */
 static float fit_text(const char *text, const char *orig, float px, int want_w, int want_h, Glyph *gl, Line *ln,
                       Layout *L) {
@@ -419,9 +559,10 @@ static float fit_text(const char *text, const char *orig, float px, int want_w, 
   } else if (translated) {
     Layout O;
     lay_out(orig, px, want_w, gl, ln, &O);
-    const float lines_h = (float)((O.nl > 0 ? O.nl : 1) + 1) * (float)O.line_h;
+    /* no taller than the game's text: a line more ran into the label below */
+    const float lines_h = (float)(O.nl > 0 ? O.nl : 1) * (float)O.line_h;
     if (want_w > 0) {
-      limit_w[0] = (float)want_w, limit_h[0] = lines_h, floor_k[0] = 0.6f, passes = 1;
+      limit_w[0] = (float)want_w, limit_h[0] = lines_h, floor_k[0] = 0.5f, passes = 1;
     } else {
       float w = O.max_w * 1.15f;
       if (w < px * 2)
@@ -441,7 +582,8 @@ static float fit_text(const char *text, const char *orig, float px, int want_w, 
       int lines = limit_h[pass] > 0 ? (int)floorf(limit_h[pass] / (float)L->line_h + 0.25f) : 0;
       if (limit_h[pass] > 0 && lines < 1)
         lines = 1;
-      const int ok = (!limit_w[pass] || L->max_w <= limit_w[pass] + 0.5f) && (!lines || L->nl <= lines);
+      const int ok =
+          (!limit_w[pass] || L->max_w <= limit_w[pass] + 0.5f) && (!lines || L->nl <= lines) && !L->split;
       if (ok || p <= px * floor_k[pass]) {
         if (ok || pass == passes - 1)
           return p;
@@ -465,6 +607,17 @@ H(sl_tx_createTextBitmap) {
   text = sl_translate(text); /* the log above has the game's own string */
   if (!text)
     return jv_none();
+  int ref_is_game = 0;
+  if (text == orig) { /* from an override file: fit against the APK's Chinese */
+    const char *zh = sl_untranslate(text);
+    if (zh != text)
+      orig = zh;
+    else
+      ref_is_game = 1;
+  }
+  text = unescape_nl(text);
+  if (ref_is_game)
+    orig = text; /* the game's own text: drawn as it asks */
   float px = (float)a[2].i;
   if (px < 1)
     px = 1;
@@ -610,6 +763,10 @@ H(sl_tx_fontSizeForHeight) {
 }
 
 #else /* no stb_truetype.h */
+
+void sl_text_pair_override(const char *entry, const uint8_t *ov, size_t ovn, const uint8_t *apk, size_t apkn) {
+  (void)entry, (void)ov, (void)ovn, (void)apk, (void)apkn;
+}
 
 H(sl_tx_createTextBitmap) {
   (void)self, (void)a, (void)m;

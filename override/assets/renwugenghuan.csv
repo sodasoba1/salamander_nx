@@ -1,10 +1,10 @@
 ID;name;description
-1;renwugenghuan-1-1;Galaxy
-2;renwugenghuan-2-1;Attribute: Sub-unit carrying capacity +2
-3;renwugenghuan-3-1;Ultimate Skill: Super-Charged Energy Projectile (Targeted at Enemy)
-4;renwugenghuan-1-2;Purple Emperor
-5;renwugenghuan-2-2;Attribute: Sub-unit capacity +3      Cruising Capability: Monster score bonus +50%, automatically grants invisibility upon the first hit taken
-6;renwugenghuan-3-2;Ultimate Ability: Anti-Ship Class Charged Laser Cannon
-7;renwugenghuan-1-3;Red Demon
-8;renwugenghuan-2-3;Attribute: Sub-unit capacity +4. Cruise capability: Automatically performs an initial dash, generates a shield to block incoming damage, and doubles gold rewards.
+1;renwugenghuan-1-1;Attribute:
+2;renwugenghuan-2-1;Option cap +2
+3;renwugenghuan-3-1;Ultimate: Super-Charged Energy Projectile
+4;renwugenghuan-1-2;Attribute:
+5;renwugenghuan-2-2;Option cap +3 \nCruising Capability: core bonus +50%, auto invis on the first hit taken
+6;renwugenghuan-3-2;Ultimate: Anti-Ship Class Charged Laser Cannon
+7;renwugenghuan-1-3;Attribute:
+8;renwugenghuan-2-3;Option cap +4 \nCruise capability: Auto initial dash & doubles gold rewards.
 9;renwugenghuan-3-3;Ultimate Move: Electromagnetic Energy Storm Field
